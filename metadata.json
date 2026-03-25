@@ -1,0 +1,5 @@
+{
+  "name": "Smart Grid Stability Simulator",
+  "description": "A high-performance simulator for smart grid stability analysis, featuring HPC parallel scenarios and quantum-inspired optimization.",
+  "requestFramePermissions": []
+}
