@@ -124,23 +124,12 @@ export default function GridBuilder() {
   const saveGrid = async () => {
     setIsSaving(true);
     try {
-      const { error } = await supabase
-        .from('grids')
-        .upsert({ 
-          id: 'default-grid', 
-          name: 'Default Grid',
-          nodes, 
-          edges, 
-          updated_at: new Date().toISOString() 
-        });
-
-      if (error) throw error;
       localStorage.setItem('smart-grid-nodes', JSON.stringify(nodes));
       localStorage.setItem('smart-grid-edges', JSON.stringify(edges));
-      alert('Grid saved to Supabase successfully!');
+      alert('Grid saved locally successfully!');
     } catch (error) {
       console.error('Error saving grid:', error);
-      alert('Failed to save to Supabase.');
+      alert('Failed to save grid locally.');
     } finally {
       setIsSaving(false);
     }
